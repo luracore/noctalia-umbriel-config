@@ -1,0 +1,242 @@
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                              UMBRIEL CONFIG                                ║
+# ║  Docs: https://docs.noctalia.dev/umbriel/                                  ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ INCLUDES                                                                   │
+# │ https://docs.noctalia.dev/umbriel/configuration/#include                   │
+# └────────────────────────────────────────────────────────────────────────────┘
+[include]
+files = []
+
+[include.optional]
+files = []
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ GENERAL                                                                    │
+# │ https://docs.noctalia.dev/umbriel/configuration/#general                   │
+# └────────────────────────────────────────────────────────────────────────────┘
+[general]
+autostart = ["noctalia"]
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ EVENTS & SCREENCAST                                                        │
+# │ https://docs.noctalia.dev/umbriel/configuration/#events                    │
+# │ https://docs.noctalia.dev/umbriel/configuration/#screencast                │
+# └────────────────────────────────────────────────────────────────────────────┘
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ OUTPUTS                                                                    │
+# │ https://docs.noctalia.dev/umbriel/outputs/                                 │
+# └────────────────────────────────────────────────────────────────────────────┘
+[output.HDMI-A-1]
+mode = "1920x1080@74.973"
+position = [0, 0]
+scale = 1
+vrr = "fullscreen"
+workspaces = ["一","二","三","四","五","六","七","八","九","十"]
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ APPEARANCE & EFFECTS                                                       │
+# │ https://docs.noctalia.dev/umbriel/appearance/                              │
+# │ https://docs.noctalia.dev/umbriel/effects/                                 │
+# └────────────────────────────────────────────────────────────────────────────┘
+[appearance]
+prefer_no_csd = true
+border_width = 3
+corner_radius = 10
+
+[appearance.blur]
+radius = 3
+
+# ── Cores de borda ────────────────────────────────────────────────────────────
+[colors.border]
+focused = "#F2EDD0FF"   # cor primária do tema (Noctalia)
+unfocused = "#5C5C6BFF"
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ INPUT                                                                      │
+# │ https://docs.noctalia.dev/umbriel/input/                                   │
+# └────────────────────────────────────────────────────────────────────────────┘
+[input.keyboard]
+numlock_toggle = true
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ KEYBINDS                                                                   │
+# │ Syntax:  https://docs.noctalia.dev/umbriel/keybinds/                       │
+# │ Actions: https://docs.noctalia.dev/umbriel/actions/                        │
+# └────────────────────────────────────────────────────────────────────────────┘
+[keybinds]
+
+# ── Applications & Session ──────────────────────────────────────────────────
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = "session-quit"
+"Mod+T" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+P" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+W" = { action = "overview-toggle", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+I" = { action = "spawn foot opencode", repeat = false }
+"Mod+B" = { action = "spawn 'qs' '-c' 'btman' '-n'", repeat = false }
+"Mod+A" = { action = "spawn 'qs' '-c' 'audioman' '-n'", repeat = false }
+
+# ── Media, Volume & Brightness (https://docs.noctalia.dev/noctalia/compositor-settings/umbriel)
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ── Focus & Movement ──────────────────────────────────────────────────────────
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+# ── Window State & Layout ─────────────────────────────────────────────────────
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+# ── Workspaces ────────────────────────────────────────────────────────────────
+"Mod+1" = "workspace-switch 一"
+"Mod+2" = "workspace-switch 二"
+"Mod+3" = "workspace-switch 三"
+"Mod+4" = "workspace-switch 四"
+"Mod+5" = "workspace-switch 五"
+"Mod+6" = "workspace-switch 六"
+"Mod+7" = "workspace-switch 七"
+"Mod+8" = "workspace-switch 八"
+"Mod+9" = "workspace-switch 九"
+"Mod+0" = "workspace-switch 十"
+"Mod+Shift+1" = "window-move-to-workspace 一"
+"Mod+Shift+2" = "window-move-to-workspace 二"
+"Mod+Shift+3" = "window-move-to-workspace 三"
+"Mod+Shift+4" = "window-move-to-workspace 四"
+"Mod+Shift+5" = "window-move-to-workspace 五"
+"Mod+Shift+6" = "window-move-to-workspace 六"
+"Mod+Shift+7" = "window-move-to-workspace 七"
+"Mod+Shift+8" = "window-move-to-workspace 八"
+"Mod+Shift+9" = "window-move-to-workspace 九"
+"Mod+Shift+0" = "window-move-to-workspace 十"
+
+# ── Scratchpad ────────────────────────────────────────────────────────────────
+"Mod+Shift+M" = { action = "window-move-to-scratchpad scratchpad", repeat = false }
+"Mod+M" = "scratchpad-toggle scratchpad"
+
+[[scratchpad]]
+name = "scratchpad"
+layout.mode = "scrolling"
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ LAYOUT                                                                     │
+# │ https://docs.noctalia.dev/umbriel/layout/                                  │
+# └────────────────────────────────────────────────────────────────────────────┘
+[layout]
+mode = "scrolling"
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.stacking]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ WINDOW RULES                                                               │
+# │ https://docs.noctalia.dev/umbriel/window-rules/                            │
+# └────────────────────────────────────────────────────────────────────────────┘
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ LAYER RULES                                                                │
+# │ https://docs.noctalia.dev/umbriel/layer-rules/                             │
+# └────────────────────────────────────────────────────────────────────────────┘
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# ┌────────────────────────────────────────────────────────────────────────────┐
+# │ OVERVIEW & ANIMATION                                                       │
+# │ Overview:  https://docs.noctalia.dev/umbriel/workspaces-overview/          │
+# │ Animation: https://docs.noctalia.dev/umbriel/animation/                    │
+# └────────────────────────────────────────────────────────────────────────────┘
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
